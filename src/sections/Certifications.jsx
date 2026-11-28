@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Search,
   ArrowUpRight,
@@ -285,7 +286,7 @@ function Certifications() {
       </div>
 
       {/* CERTIFICATE VIEWER */}
-      {selected && (
+      {selected && createPortal(
         <div
           className="certificate-modal"
           onClick={closeCertificate}
@@ -356,7 +357,8 @@ function Certifications() {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

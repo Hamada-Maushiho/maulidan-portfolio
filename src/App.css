@@ -739,7 +739,7 @@
 .project-modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 2000;
   background: rgba(0,0,0,0.65);
   backdrop-filter: blur(5px);
   display: flex;
@@ -1209,4 +1209,16 @@
   content: "—";
   color: var(--accent);
   flex-shrink: 0;
+}
+
+
+/* ========================================
+   MODAL LAYERING
+   Rendered through React portals so modals sit
+   above the sticky navigation and page content.
+======================================== */
+
+.project-modal,
+.certificate-modal {
+  z-index: 2000 !important;
 }

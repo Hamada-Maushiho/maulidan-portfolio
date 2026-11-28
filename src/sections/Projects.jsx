@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -220,7 +221,7 @@ function ProjectDetail({ project, onClose }) {
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div className="project-modal" onClick={onClose}>
       <article
         className="project-modal-content"
@@ -327,7 +328,8 @@ function ProjectDetail({ project, onClose }) {
           Back to projects
         </button>
       </article>
-    </div>
+    </div>,
+    document.body
   );
 }
 
