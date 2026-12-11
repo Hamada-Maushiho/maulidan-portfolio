@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
@@ -16,57 +15,120 @@ import Experience from "./sections/Experience.jsx";
 import Education from "./sections/Education.jsx";
 import Certifications from "./sections/Certifications.jsx";
 import Contact from "./sections/Contact.jsx";
+import Footer from "./components/Footer.jsx";
+import { navigationItems } from "./data/profile";
 
 import "./App.css";
 
-function App() {
-  const [theme, setTheme] = useState("dark");
-  const [menuOpen, setMenuOpen] = useState(false);
+const THEME_STORAGE_KEY = "portfolio-theme";
 
-  // Apply selected theme
+function getInitialTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted environments.
+  }
+
+  return "dark";
+}
+
+function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+
+  // Apply and persist selected theme + sync browser theme-color
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        "content",
+        theme === "light" ? "#f8f8f6" : "#171816"
+      );
+    }
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage write errors.
+    }
   }, [theme]);
 
-  // Close mobile menu with Escape
+  // Close mobile menu on Escape or when resizing to desktop width
   useEffect(() => {
+    if (!menuOpen) return undefined;
+
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
       }
     };
 
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setMenuOpen(false);
+      }
+    };
+
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [menuOpen]);
 
-  const navigation = [
-    { label: "About", href: "#about" },
-    { label: "Expertise", href: "#expertise" },
-    { label: "Projects", href: "#projects" },
-    { label: "Experience", href: "#experience" },
-    { label: "Education", href: "#education" },
-    { label: "Certifications", href: "#certifications" },
-    { label: "Contact", href: "#contact" },
-  ];
+  // Track active section for navbar indicator
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+
+    const sectionElements = navigationItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    if (sectionElements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    sectionElements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
   const toggleTheme = () => {
-    setTheme((current) =>
-      current === "light" ? "dark" : "light"
-    );
+    setTheme((current) => (current === "light" ? "dark" : "light"));
   };
 
   return (
     <div className="portfolio" id="top">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
 
       {/* NAVIGATION */}
       <header className="navbar">
-
         <a
           href="#top"
           className="brand"
@@ -81,19 +143,32 @@ function App() {
           className={menuOpen ? "nav-links open" : "nav-links"}
           aria-label="Main navigation"
         >
-          {navigation.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={closeMenu}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navigationItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={isActive ? "active" : undefined}
+                aria-current={isActive ? "location" : undefined}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+
+          <a
+            href="#contact"
+            className="nav-mobile-contact"
+            onClick={closeMenu}
+          >
+            Let&apos;s talk
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </nav>
 
         <div className="nav-actions">
-
           {/* THEME TOGGLE */}
           <button
             type="button"
@@ -104,23 +179,19 @@ function App() {
                 ? "Switch to dark mode"
                 : "Switch to light mode"
             }
-            title={
-              theme === "light"
-                ? "Dark mode"
-                : "Light mode"
-            }
+            title={theme === "light" ? "Dark mode" : "Light mode"}
           >
             {theme === "light" ? (
-              <Moon size={19} />
+              <Moon size={19} aria-hidden="true" />
             ) : (
-              <Sun size={19} />
+              <Sun size={19} aria-hidden="true" />
             )}
           </button>
 
           {/* CONTACT BUTTON */}
           <a href="#contact" className="nav-contact">
-            Let's talk
-            <ArrowUpRight size={16} />
+            Let&apos;s talk
+            <ArrowUpRight size={16} aria-hidden="true" />
           </a>
 
           {/* MOBILE MENU */}
@@ -128,45 +199,43 @@ function App() {
             type="button"
             className="mobile-menu"
             onClick={() => setMenuOpen((current) => !current)}
-            aria-label={
-              menuOpen ? "Close navigation" : "Open navigation"
-            }
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
           >
             {menuOpen ? (
-              <X size={22} />
+              <X size={22} aria-hidden="true" />
             ) : (
-              <Menu size={22} />
+              <Menu size={22} aria-hidden="true" />
             )}
           </button>
-
         </div>
       </header>
 
-      {/* MAIN CONTENT */}
-      <main>
+      {menuOpen && (
+        <div
+          className="nav-backdrop"
+          aria-hidden="true"
+          onClick={closeMenu}
+        />
+      )}
 
+      {/* MAIN CONTENT */}
+      <main id="main-content">
         {/* HERO */}
         <section className="hero section-container">
-
           <div className="hero-topline">
-
             <span className="availability">
-              <span className="status-dot" />
+              <span className="status-dot" aria-hidden="true" />
               OPEN TO OPPORTUNITIES
             </span>
 
-            <span className="hero-location">
-              INDONESIA · GMT+7
-            </span>
-
+            <span className="hero-location">INDONESIA · GMT+7</span>
           </div>
 
           <div className="hero-content">
-
             <p className="eyebrow">
-              HELLO, I'M MAULIDAN
+              HELLO, I&apos;M MAULIDAN — DATA, DATABASE &amp; ML
             </p>
 
             <h1>
@@ -178,23 +247,20 @@ function App() {
             </h1>
 
             <div className="hero-bottom">
-
               <p className="hero-description">
-                A multidisciplinary enthusiast exploring the
-                intersection of data, business, technology,
-                and creative problem-solving.
+                Informatics graduate focused on data analytics, relational
+                database management, and machine learning — building structured
+                systems that turn complex data into clear decisions.
               </p>
 
-              <a href="#about" className="explore-link">
-                Explore my work
-                <ArrowDown size={17} />
-              </a>
-
+              <div className="hero-cta-group">
+                <a href="#projects" className="explore-link">
+                  Explore my work
+                  <ArrowDown size={17} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-
           </div>
-
-
         </section>
 
         {/* PORTFOLIO SECTIONS */}
@@ -205,8 +271,9 @@ function App() {
         <Education />
         <Certifications />
         <Contact />
-
       </main>
+
+      <Footer />
     </div>
   );
 }

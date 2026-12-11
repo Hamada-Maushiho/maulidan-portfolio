@@ -1,4 +1,3 @@
-
 import {
   GraduationCap,
   Award,
@@ -11,25 +10,15 @@ import "./Education.css";
 
 function Education() {
   return (
-    <section
-      id="education"
-      className="education section-container"
-    >
+    <section id="education" className="education section-container">
       <div className="section-heading">
-        <span className="section-number">
-          05 / EDUCATION
-        </span>
-
-        <span className="section-label">
-          ACADEMIC BACKGROUND
-        </span>
+        <span className="section-number">05 / EDUCATION</span>
+        <span className="section-label">ACADEMIC BACKGROUND</span>
       </div>
 
       <div className="education-intro">
         <div>
-          <p className="eyebrow">
-            EDUCATION & ACHIEVEMENTS
-          </p>
+          <p className="eyebrow">EDUCATION &amp; ACHIEVEMENTS</p>
 
           <h2>
             Building knowledge,
@@ -39,38 +28,28 @@ function Education() {
         </div>
 
         <p>
-          My academic journey has provided a foundation
-          in informatics, analytical thinking, and
-          technology-driven problem-solving.
+          My academic journey has provided a foundation in informatics,
+          analytical thinking, and technology-driven problem-solving.
         </p>
       </div>
 
       <article className="education-card">
         <div className="education-card-top">
-          <span className="education-type">
-            UNDERGRADUATE EDUCATION
-          </span>
-
-          <span className="education-period">
-            2020 — 2026
-          </span>
+          <span className="education-type">UNDERGRADUATE EDUCATION</span>
+          <span className="education-period">2020 — 2026</span>
         </div>
 
         <div className="education-main">
-          <div className="education-icon">
-            <GraduationCap
-              size={29}
-              strokeWidth={1.5}
-            />
+          <div className="education-icon" aria-hidden="true">
+            <GraduationCap size={29} strokeWidth={1.5} />
           </div>
 
           <div className="education-details">
             <h3>Universitas AMIKOM Yogyakarta</h3>
-
             <p>Bachelor of Informatics</p>
 
             <div className="education-location">
-              <MapPin size={13} />
+              <MapPin size={13} aria-hidden="true" />
               <span>Yogyakarta, Indonesia</span>
             </div>
           </div>
@@ -86,56 +65,40 @@ function Education() {
 
         <div className="education-highlights">
           <div className="education-highlight">
-            <div className="education-highlight-icon">
+            <div className="education-highlight-icon" aria-hidden="true">
               <Award size={19} strokeWidth={1.6} />
             </div>
 
             <div className="education-highlight-content">
               <span>ACADEMIC RECOGNITION</span>
-
               <h4>AMIKOM Yogyakarta Scholarship</h4>
-
-              <p>
-                Scholarship recipient · 2021 and 2022
-              </p>
+              <p>Scholarship recipient · 2021 and 2022</p>
             </div>
           </div>
 
           <div className="education-highlight">
-            <div className="education-highlight-icon">
+            <div className="education-highlight-icon" aria-hidden="true">
               <Trophy size={19} strokeWidth={1.6} />
             </div>
 
             <div className="education-highlight-content">
               <span>COMPETITION ACHIEVEMENT</span>
-
-              <h4>
-                1st Place — Web Programming Frontend
-              </h4>
-
-              <p>
-                AMIKOM Computer Club (AMCC) · 2021
-              </p>
+              <h4>1st Place — Web Programming Frontend</h4>
+              <p>AMIKOM Computer Club (AMCC) · 2021</p>
             </div>
           </div>
 
           <div className="education-highlight">
-            <div className="education-highlight-icon">
-              <CalendarDays
-                size={19}
-                strokeWidth={1.6}
-              />
+            <div className="education-highlight-icon" aria-hidden="true">
+              <CalendarDays size={19} strokeWidth={1.6} />
             </div>
 
             <div className="education-highlight-content">
               <span>FINAL PROJECT</span>
-
               <h4>
-                Implementation of Object Detection for
-                Smoking Activity in Public Spaces Using
-                the YOLO Algorithm
+                Implementation of Object Detection for Smoking Activity in
+                Public Spaces Using the YOLO Algorithm
               </h4>
-
               <p>Undergraduate thesis</p>
             </div>
           </div>

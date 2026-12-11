@@ -1,5 +1,5 @@
-
 import { ArrowUpRight, GraduationCap, MapPin } from "lucide-react";
+import "./About.css";
 
 function About() {
   return (
@@ -22,34 +22,32 @@ function About() {
 
         <div className="about-description">
           <p>
-            I'm an Informatics graduate with a strong interest
-            in data, technology, and business. I enjoy exploring
-            how different disciplines connect and how technology
-            can turn complex challenges into practical solutions.
+            I&apos;m an Informatics graduate with a strong interest in data,
+            technology, and business. I enjoy exploring how different
+            disciplines connect and how technology can turn complex challenges
+            into practical solutions.
           </p>
 
           <p>
-            My experience spans database management, data
-            analytics, and machine learning. I enjoy working
-            with data, understanding problems, and developing
-            solutions that create meaningful value.
+            My experience spans database management, data analytics, and
+            machine learning. I enjoy working with data, understanding problems,
+            and developing solutions that create meaningful value.
           </p>
 
           <p>
-            I believe in continuous learning, thoughtful
-            problem-solving, and staying curious about
-            opportunities across different fields.
+            I believe in continuous learning, thoughtful problem-solving, and
+            staying curious about opportunities across different fields.
           </p>
 
           <a href="#contact" className="text-link">
-            Let's connect <ArrowUpRight size={17} />
+            Let&apos;s connect <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
       </div>
 
       <div className="about-facts">
         <div className="about-fact">
-          <GraduationCap size={20} />
+          <GraduationCap size={20} aria-hidden="true" />
           <div>
             <span>EDUCATION</span>
             <strong>Bachelor of Informatics</strong>
@@ -58,16 +56,18 @@ function About() {
         </div>
 
         <div className="about-fact">
-          <span className="fact-number">3.89</span>
+          <span className="fact-number" aria-hidden="true">
+            3.89
+          </span>
           <div>
             <span>ACADEMIC PERFORMANCE</span>
-            <strong>GPA / 4.00</strong>
+            <strong>GPA 3.89 / 4.00</strong>
             <p>Graduated · October 2026</p>
           </div>
         </div>
 
         <div className="about-fact">
-          <MapPin size={20} />
+          <MapPin size={20} aria-hidden="true" />
           <div>
             <span>BASED IN</span>
             <strong>Jakarta, Indonesia</strong>

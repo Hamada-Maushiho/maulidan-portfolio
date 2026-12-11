@@ -1,5 +1,4 @@
-
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Search,
@@ -17,6 +16,7 @@ import {
   certificationCategories,
   featuredCertifications,
 } from "../data/certifications";
+import { useModalAccessibility } from "../hooks/useModalAccessibility";
 
 import "./Certifications.css";
 
@@ -26,8 +26,8 @@ function Certifications() {
   const [selected, setSelected] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
+  const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
-  const previouslyFocusedElementRef = useRef(null);
 
   const filtered = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
@@ -36,6 +36,7 @@ function Certifications() {
       const searchableText = [
         item.title,
         item.issuer,
+        item.platform,
         item.category,
         item.credentialId,
         item.credentialLabel,
@@ -52,48 +53,25 @@ function Certifications() {
     });
   }, [search, category]);
 
+  const issuerCount = useMemo(
+    () => new Set(certifications.map((item) => item.issuer)).size,
+    []
+  );
+
   const visibleCertificates = showAll ? filtered : filtered.slice(0, 8);
 
-  function openCertificate(item) {
-    previouslyFocusedElementRef.current = document.activeElement;
-    setSelected(item);
-  }
+  const closeCertificate = () => setSelected(null);
 
-  function closeCertificate() {
-    setSelected(null);
-  }
+  useModalAccessibility({
+    isOpen: Boolean(selected),
+    onClose: closeCertificate,
+    dialogRef,
+    initialFocusRef: closeButtonRef,
+  });
 
-  useEffect(() => {
-    if (!selected) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const focusTimer = window.setTimeout(() => {
-      closeButtonRef.current?.focus();
-    }, 0);
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") {
-        closeCertificate();
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.clearTimeout(focusTimer);
-      window.removeEventListener("keydown", handleKeyDown);
-      previouslyFocusedElementRef.current?.focus?.();
-    };
-  }, [selected]);
-
-  const hasCourseraVerification =
-    selected &&
-    (selected.issuer === "Coursera" ||
-      selected.issuer.includes("DeepLearning.AI") ||
-      selected.issuer === "Google");
+  const hasCourseraVerification = Boolean(
+    selected && selected.platform === "Coursera" && selected.credentialId
+  );
 
   return (
     <section
@@ -107,7 +85,7 @@ function Certifications() {
 
       <div className="certifications-intro">
         <div>
-          <p className="eyebrow">COURSES & CREDENTIALS</p>
+          <p className="eyebrow">COURSES &amp; CREDENTIALS</p>
           <h2>
             Knowledge built
             <br />
@@ -116,8 +94,8 @@ function Certifications() {
         </div>
 
         <p>
-          A collection of professional courses and achievements reflecting
-          my continuous exploration of technology, data, and problem-solving.
+          A collection of professional courses and achievements reflecting my
+          continuous exploration of technology, data, and problem-solving.
         </p>
       </div>
 
@@ -129,14 +107,12 @@ function Certifications() {
 
         <div>
           <strong>{featuredCertifications.length}</strong>
-          <span>FEATURED IN CV</span>
+          <span>KEY CREDENTIALS</span>
         </div>
 
         <div>
-          <strong>
-            {new Set(certifications.map((item) => item.issuer)).size}
-          </strong>
-          <span>ISSUERS / PROVIDERS</span>
+          <strong>{issuerCount}</strong>
+          <span>ISSUING ORGANIZATIONS</span>
         </div>
       </div>
 
@@ -147,7 +123,7 @@ function Certifications() {
           <h3>Featured certifications</h3>
         </div>
 
-        <span className="featured-count">AS LISTED IN MY CV</span>
+        <span className="featured-count">CORE HIGHLIGHTS</span>
       </div>
 
       <div className="featured-grid">
@@ -156,7 +132,7 @@ function Certifications() {
             className="featured-certificate"
             key={item.id}
             type="button"
-            onClick={() => openCertificate(item)}
+            onClick={() => setSelected(item)}
             aria-label={`View certificate: ${item.title}`}
           >
             <div className="certificate-card-top">
@@ -167,7 +143,10 @@ function Certifications() {
             <div className="certificate-card-content">
               <span className="certificate-category">{item.category}</span>
               <h4>{item.title}</h4>
-              <p>{item.issuer}</p>
+              <p>
+                {item.issuer}
+                {item.platform ? ` · ${item.platform}` : ""}
+              </p>
             </div>
 
             <div className="certificate-card-bottom">
@@ -196,13 +175,13 @@ function Certifications() {
             <Search size={17} aria-hidden="true" />
             <input
               type="search"
-              placeholder="Search certificates or issuers..."
+              placeholder="Search certificates, issuers, or platforms..."
               value={search}
               onChange={(event) => {
                 setSearch(event.target.value);
                 setShowAll(true);
               }}
-              aria-label="Search certificates or issuers"
+              aria-label="Search certificates, issuers, or platforms"
             />
           </label>
 
@@ -235,7 +214,8 @@ function Certifications() {
               <div className="certification-row-content">
                 <h4>{item.title}</h4>
                 <p>
-                  {item.issuer} · {item.year}
+                  {item.issuer}
+                  {item.platform ? ` (${item.platform})` : ""} · {item.year}
                   {item.credentialLabel ? ` · ${item.credentialLabel}` : ""}
                 </p>
               </div>
@@ -247,7 +227,7 @@ function Certifications() {
               <button
                 className="certificate-open-button"
                 type="button"
-                onClick={() => openCertificate(item)}
+                onClick={() => setSelected(item)}
                 aria-label={`View ${item.title}`}
               >
                 <ArrowUpRight size={18} aria-hidden="true" />
@@ -286,80 +266,91 @@ function Certifications() {
       </div>
 
       {/* CERTIFICATE VIEWER */}
-      {selected && createPortal(
-        <div
-          className="certificate-modal"
-          onClick={closeCertificate}
-          role="presentation"
-        >
+      {selected &&
+        createPortal(
           <div
-            className="certificate-modal-content"
-            onClick={(event) => event.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="certificate-modal-title"
-            aria-describedby="certificate-modal-description"
-            tabIndex={-1}
+            className="certificate-modal"
+            onClick={closeCertificate}
+            role="presentation"
           >
-            <div className="certificate-modal-header">
-              <div>
-                <span className="section-number">CERTIFICATE DETAILS</span>
-                <h3 id="certificate-modal-title">{selected.title}</h3>
-                <p id="certificate-modal-description">
-                  {selected.issuer} · {selected.year}
-                </p>
-                {selected.credentialLabel && (
-                  <p className="certificate-credential-label">
-                    {selected.credentialLabel}
+            <div
+              ref={dialogRef}
+              className="certificate-modal-content"
+              onClick={(event) => event.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="certificate-modal-title"
+              aria-describedby="certificate-modal-description"
+              tabIndex={-1}
+            >
+              <div className="certificate-modal-header">
+                <div>
+                  <span className="section-number">CERTIFICATE DETAILS</span>
+                  <h3 id="certificate-modal-title">{selected.title}</h3>
+                  <p id="certificate-modal-description">
+                    {selected.issuer}
+                    {selected.platform ? ` · ${selected.platform}` : ""} ·{" "}
+                    {selected.year}
                   </p>
-                )}
+                  {selected.credentialLabel && (
+                    <p className="certificate-credential-label">
+                      {selected.credentialLabel}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  ref={closeButtonRef}
+                  className="certificate-modal-close"
+                  type="button"
+                  onClick={closeCertificate}
+                  aria-label="Close certificate viewer"
+                >
+                  <X size={20} aria-hidden="true" />
+                </button>
               </div>
 
-              <button
-                ref={closeButtonRef}
-                className="certificate-modal-close"
-                type="button"
-                onClick={closeCertificate}
-                aria-label="Close certificate viewer"
-              >
-                <X size={20} aria-hidden="true" />
-              </button>
-            </div>
+              <iframe
+                className="certificate-pdf-viewer"
+                src={`${selected.file}#toolbar=1&navpanes=0`}
+                title={`PDF certificate: ${selected.title}`}
+              />
 
-            <iframe
-              className="certificate-pdf-viewer"
-              src={`${selected.file}#toolbar=1&navpanes=0`}
-              title={`PDF certificate: ${selected.title}`}
-            />
+              <p className="certificate-mobile-note">
+                If the embedded PDF preview does not display on your mobile
+                browser, tap &ldquo;Open PDF&rdquo; below to view the full
+                document directly.
+              </p>
 
-            <div className="certificate-modal-actions">
-              <a
-                href={selected.file}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open PDF <ExternalLink size={15} aria-hidden="true" />
-              </a>
-
-              {hasCourseraVerification && selected.credentialId && (
+              <div className="certificate-modal-actions">
                 <a
-                  href={`https://coursera.org/verify/${selected.credentialId}`}
+                  className="certificate-primary-action"
+                  href={selected.file}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Verify credential{" "}
-                  <ShieldCheck size={15} aria-hidden="true" />
+                  Open PDF <ExternalLink size={15} aria-hidden="true" />
                 </a>
-              )}
 
-              <button type="button" onClick={closeCertificate}>
-                Close
-              </button>
+                {hasCourseraVerification && (
+                  <a
+                    href={`https://coursera.org/verify/${selected.credentialId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Verify credential{" "}
+                    <ShieldCheck size={15} aria-hidden="true" />
+                  </a>
+                )}
+
+                <button type="button" onClick={closeCertificate}>
+                  Close
+                </button>
+              </div>
             </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

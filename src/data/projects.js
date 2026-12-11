@@ -1,0 +1,117 @@
+export const projects = [
+  {
+    id: "olist",
+    number: "01",
+    title: "E-Commerce Analytics",
+    subtitle: "Turning complex commerce data into business insights",
+    category: "Data Analytics & Business Intelligence",
+    domain: "Data Analyst · Business Analyst · Data Visualization",
+    description:
+      "An end-to-end analytics project using the Brazilian Olist e-commerce dataset. The work connects data engineering, business analysis, and visualization to examine sales, customer behavior, product performance, logistics, and payment trends.",
+    challenge:
+      "The project involved integrating multiple related datasets with different levels of detail while identifying data quality issues before using the information for business reporting. The goal was to create a reliable analytical foundation and translate the resulting data into actionable business findings.",
+    approach: [
+      "Processed and analyzed 1.64 million records across 9 datasets using PostgreSQL and SQL. Performed data cleaning, exploratory data analysis (EDA), data quality checks, and reconciliation; identified 775 orders with missing item records, 303 payment-to-order mismatches, and duplicate geolocation records.",
+      "Designed a three-layer database architecture consisting of Raw, Staging, and Analytics layers to separate source data, transformation logic, and business-ready outputs.",
+      "Developed 11 staging views and 10 analytical tables, structured into 6 dimensions and 4 fact tables. Integrated more than 99K orders, 112K order items, and 103K payment records to support scalable analysis.",
+      "Built a five-page interactive Power BI dashboard covering sales performance, customer behavior, product performance, seller logistics, and payment trends.",
+      "Interpreted dashboard results to identify business patterns and opportunities related to customer retention, delivery performance, and revenue concentration across product categories.",
+    ],
+    tools: ["PostgreSQL", "SQL", "Python", "Power BI", "Microsoft Excel"],
+    metrics: [
+      { value: "1.64M", label: "Records processed" },
+      { value: "3 Layers", label: "Database architecture" },
+      { value: "5 Pages", label: "Power BI dashboard" },
+    ],
+    outcomes: [
+      "Identified R$13.22M in delivered GMV and an on-time delivery rate of 93.22%.",
+      "Found that 97% of customers were one-time customers, highlighting a potential customer-retention opportunity.",
+      "Measured that the top 5 product categories contributed 39.8% of revenue.",
+    ],
+    githubUrl: "https://github.com/Hamada-Maushiho/ollist-ecommerce-analytics",
+    iconName: "analytics",
+    visual: "analytics",
+  },
+  {
+    id: "smoking-detection",
+    number: "02",
+    title: "Smoking Activity Detection System",
+    subtitle: "Computer vision research for public-space monitoring",
+    category: "Undergraduate Thesis · 2026",
+    domain: "Data Processing & Computer Vision",
+    description:
+      "An undergraduate research project that develops and evaluates an object-detection system for identifying smoking-related objects and activity in public spaces. The project combines dataset preparation, YOLOv8 architecture experiments, model benchmarking, and a web application for practical detection.",
+    challenge:
+      "Cigarettes are small visual objects and can be difficult to detect reliably. The research explored model architecture changes intended to improve small-object detection while considering model size and practical deployment.",
+    approach: [
+      "Prepared and processed a dataset of 5,786 images containing 11,234 annotations for smoking-activity detection.",
+      "Built and benchmarked 8 YOLOv8 models, comparing model performance using object-detection evaluation metrics.",
+      "Experimented with 5 architectural modifications using CBAM, MHSA, and a high-resolution P2 detection head to improve detection of small objects.",
+      "Achieved 0.908 mAP@50 with YOLOv8n + CBAM + P2, matching YOLOv8s performance while using 73% fewer parameters (3.01M compared with 11.13M).",
+      "Improved small-object cigarette detection from 84.2% to 86.1% mAP@50 by adding a P2 detection head and CBAM module to YOLOv8n. YOLOv8m achieved 91.6% overall mAP@50.",
+      "Developed a modular Streamlit web application with image, video, and real-time webcam detection modes. The application includes model management, inference, and input handling, with automated summaries for object counts, inference time, confidence scores, and smoking-activity status.",
+    ],
+    tools: [
+      "Python",
+      "YOLOv8",
+      "CBAM",
+      "MHSA",
+      "P2 Detection Head",
+      "Streamlit",
+      "OpenCV",
+    ],
+    metrics: [
+      { value: "8", label: "Models benchmarked" },
+      { value: "91.6%", label: "Overall mAP@50" },
+      { value: "5,786", label: "Images" },
+    ],
+    outcomes: [
+      "YOLOv8n + CBAM + P2 reached 0.908 mAP@50 with 73% fewer parameters than YOLOv8s.",
+      "Small-object cigarette detection improved from 84.2% to 86.1% mAP@50.",
+      "Delivered a working Streamlit interface for image, video, and webcam inference.",
+    ],
+    githubUrl: "https://github.com/Hamada-Maushiho/Smoking-Detection",
+    iconName: "ml",
+    visual: "detection",
+  },
+  {
+    id: "carbon-tracker",
+    number: "03",
+    title: "Carbon Tracker for Vehicle",
+    subtitle: "Machine learning applied to vehicle carbon estimation",
+    category: "Bangkit Academy Capstone · 2024",
+    domain: "Machine Learning & Android Application",
+    description:
+      "A collaborative capstone project to develop a vehicle carbon-tracking application. The solution uses vehicle-related input data to estimate carbon emissions and provides recommendations to help users understand and reduce their environmental impact.",
+    challenge:
+      "The project required transforming vehicle-related data into useful model inputs, developing a predictive model, and integrating that model into a mobile application so users could access emission estimates and recommendations.",
+    approach: [
+      "Collected, cleaned, and transformed vehicle-related datasets using Python to prepare input features for machine learning.",
+      "Developed a Random Forest Regressor to estimate vehicle carbon emissions and achieved 92% validation performance.",
+      "Conducted model training, validation, and performance evaluation to assess the model's predictive capability.",
+      "Collaborated with a six-member cross-functional team to integrate the trained model into an Android application using TensorFlow Lite and Android Studio.",
+      "Contributed to application features for carbon-emission prediction and recommendations that suggest practical ways for users to reduce their environmental impact.",
+    ],
+    tools: [
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "Random Forest",
+      "TensorFlow Lite",
+      "Android Studio",
+    ],
+    metrics: [
+      { value: "92%", label: "Validation performance" },
+      { value: "6", label: "Team members" },
+      { value: "Android", label: "Target platform" },
+    ],
+    outcomes: [
+      "Translated vehicle input data into estimated carbon-emission outputs.",
+      "Integrated the trained model into an Android application with TensorFlow Lite.",
+      "Combined prediction functionality with user-facing recommendations.",
+    ],
+    githubUrl: "",
+    iconName: "carbon",
+    visual: "carbon",
+  },
+];

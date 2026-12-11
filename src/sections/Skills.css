@@ -1,0 +1,118 @@
+/* ========================================
+   SKILLS / EXPERTISE SECTION
+======================================== */
+
+.skills {
+  padding-block: 30px 110px;
+}
+
+.skills-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 60px;
+  padding-block: 55px 45px;
+}
+
+.skills-intro h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.skills-intro h2 span {
+  color: var(--accent);
+}
+
+.skills-intro > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 360px;
+  padding-bottom: 5px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.skill-card {
+  padding: 27px;
+  min-height: 245px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s ease;
+}
+
+.skill-card:hover {
+  background: var(--surface);
+}
+
+.skill-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--accent);
+}
+
+.skill-card-top span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.skill-card h3 {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  margin-top: 30px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.skill-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 10px;
+  min-height: 46px;
+}
+
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .skills {
+    padding-bottom: 75px;
+  }
+
+  .skills-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    min-height: 220px;
+  }
+
+  .skills-intro h2 {
+    font-size: 34px;
+  }
+}

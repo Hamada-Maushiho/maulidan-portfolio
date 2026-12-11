@@ -1,16 +1,40 @@
-# React + Vite
+# Maulidan — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio website showcasing projects, academic research, professional experience, and certifications in **data analytics**, **relational database management**, and **machine learning**.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** React 19 + Vite 8
+- **Icons:** Lucide React
+- **Styling:** Modular CSS with light/dark theme tokens (`Manrope` & `DM Sans`)
+- **Linting:** Oxlint
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Dark and light themes with `localStorage` persistence and browser `theme-color` sync
+- Sticky navigation with scroll-spy active section tracking and accessible mobile menu
+- Interactive project case-study modal with keyboard focus trapping
+- Searchable and filterable certification library with 29 embedded PDF credentials and Coursera verification links
+- Direct email copy with clipboard fallback and social links
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+public/
+  favicon.svg           # Custom M. brand monogram
+  certificates/         # PDF certificates (Coursera & AMIKOM)
+src/
+  components/           # Shared UI components (Footer)
+  data/                 # Structured data (profile, projects, experience, certifications)
+  hooks/                # Reusable hooks (useModalAccessibility)
+  sections/             # Page sections with colocated stylesheets
+```
+
+## Scripts
+
+```bash
+npm run dev      # Start local development server
+npm run build    # Create production build in dist/
+npm run preview  # Preview production build locally
+npm run lint     # Run oxlint checks
+```

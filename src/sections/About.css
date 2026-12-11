@@ -1,0 +1,135 @@
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+.about {
+  padding-block: 110px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 70px;
+  padding-top: 55px;
+}
+
+.about h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.about h2 span {
+  color: var(--accent);
+}
+
+.about-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-description p + p {
+  margin-top: 18px;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-top: 75px;
+}
+
+.about-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 25px 20px;
+  border-right: 1px solid var(--border);
+}
+
+.about-fact:first-child {
+  padding-left: 0;
+}
+
+.about-fact:last-child {
+  border-right: none;
+}
+
+.about-fact > svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.about-fact > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-fact span {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.about-fact strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.about-fact p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fact-number {
+  font-family: var(--font-heading);
+  font-size: 28px !important;
+  line-height: 1;
+  color: var(--accent) !important;
+  letter-spacing: -1px !important;
+}
+
+@media (max-width: 900px) {
+  .about-content {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding-block: 75px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .about-fact,
+  .about-fact:first-child {
+    padding: 22px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-fact:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .about h2 {
+    font-size: 34px;
+  }
+}

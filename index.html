@@ -1,20 +1,68 @@
-
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-      name="description"
-      content="Maulidan's personal portfolio showcasing work in data analytics, database management, machine learning, and technology."
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     />
 
+    <title>Maulidan — Data Analytics, Database &amp; Machine Learning Portfolio</title>
+    <meta
+      name="description"
+      content="Maulidan's personal portfolio showcasing projects, research, and experience in data analytics, relational database management, and machine learning."
+    />
     <meta name="author" content="Maulidan" />
-    <meta name="theme-color" content="#f8f8f6" />
+    <meta name="theme-color" content="#171816" />
 
-    <title>Maulidan — Personal Portfolio</title>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Maulidan — Data Analytics, Database &amp; Machine Learning Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Personal portfolio showcasing work in data analytics, PostgreSQL &amp; Supabase database design, computer vision, and machine learning."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Maulidan — Data Analytics, Database &amp; Machine Learning Portfolio"
+    />
+    <meta
+      name="twitter:description"
+      content="Personal portfolio showcasing work in data analytics, relational database design, and machine learning."
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var theme =
+            saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              "content",
+              theme === "light" ? "#f8f8f6" : "#171816"
+            );
+          }
+        } catch {
+          // Ignore storage access errors in restricted environments.
+        }
+      })();
+    </script>
   </head>
 
   <body>
