@@ -114,4 +114,46 @@ export const projects = [
     iconName: "carbon",
     visual: "carbon",
   },
+  {
+    id: "autoops-audit",
+    number: "04",
+    title: "AutoOps-Audit",
+    subtitle: "Infrastructure BAU automation and security compliance auditing",
+    category: "IT Automation & Infrastructure · 2026",
+    domain: "IT Automation · Linux · Docker & Kubernetes",
+    description:
+      "An infrastructure automation and security compliance project built on Ubuntu Linux. The work combines Docker containerization, Kubernetes deployment, modular Bash BAU maintenance, Python compliance auditing, and AWS Terraform IaC templates for governed IT operations.",
+    challenge:
+      "Daily IT infrastructure maintenance and security compliance checks become repetitive and error-prone when performed manually across Linux hosts and Kubernetes clusters. The goal was to standardize Business-As-Usual (BAU) routines, service deployment, and compliance verification into repeatable automation backed by clear operational documentation.",
+    approach: [
+      "Containerized a mock Payment Health API in Python using Docker (payment-api:v1) and deployed it to a Kubernetes cluster (kind, kubectl) on Ubuntu Linux with 2 active Pod replicas for high availability and ClusterIP internal service isolation.",
+      "Performed routine Linux system and network diagnostics using df, free, ss, ping, and curl to verify resource health, active sockets, and internal service availability.",
+      "Developed a modular Bash automation script (bau_maintenance.sh) utilizing variables, functions, loops, and real-time timestamp logging to automate daily BAU tasks—including disk threshold monitoring (<80%), RAM checks, multi-host network diagnostics with TCP fallback, and automated temporary file cleanup—supported by Linux Cron scheduling and a GitHub Actions CI validation workflow.",
+      "Engineered a Python automated risk and security audit tool (security_audit.py) validating 5 compliance controls (AUD-01 to AUD-05: cluster node readiness, pod availability, internal service exposure, explicit container image tagging, and disk capacity) and generating timestamped CSV audit reports with remediation guidance.",
+      "Complemented the automation workflow with AWS Terraform Infrastructure-as-Code templates (EC2, VPC, Security Group) and operational SOP documentation for corporate governance.",
+    ],
+    tools: [
+      "Ubuntu Linux",
+      "Bash",
+      "Docker",
+      "Kubernetes",
+      "Python",
+      "Terraform",
+      "GitHub Actions",
+      "Cron",
+    ],
+    metrics: [
+      { value: "5 Controls", label: "Compliance checks (AUD-01–05)" },
+      { value: "2 Replicas", label: "Kubernetes HA pods" },
+      { value: "<80%", label: "Disk threshold guard" },
+    ],
+    outcomes: [
+      "Automated daily Linux BAU health monitoring, network diagnostics with TCP fallback, and temporary file cleanup via Cron and GitHub Actions CI.",
+      "Automated compliance auditing across 5 security controls (AUD-01 to AUD-05) with timestamped CSV reports and remediation guidance.",
+      "Standardized cloud provisioning and governance through AWS Terraform IaC templates (EC2, VPC, Security Group) and operational SOP documentation.",
+    ],
+    githubUrl: "https://github.com/Hamada-Maushiho/autoops-audit",
+    iconName: "ops",
+    visual: "ops",
+  },
 ];

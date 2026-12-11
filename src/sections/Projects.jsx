@@ -10,6 +10,7 @@ import {
   Eye,
   Code2,
   Leaf,
+  ShieldCheck,
 } from "lucide-react";
 
 import { projects } from "../data/projects";
@@ -20,6 +21,7 @@ const projectIcons = {
   analytics: ChartNoAxesCombined,
   ml: BrainCircuit,
   carbon: Leaf,
+  ops: ShieldCheck,
 };
 
 function ProjectVisual({ type }) {
@@ -115,6 +117,48 @@ function ProjectVisual({ type }) {
         <div className="carbon-status">
           <span>MODEL: RANDOM FOREST · TFLITE</span>
           <span>VALIDATION: 92%</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === "ops") {
+    const auditControls = [
+      { code: "AUD-01", name: "Cluster Node Readiness", status: "PASS" },
+      { code: "AUD-02", name: "Pod Availability (2/2)", status: "PASS" },
+      { code: "AUD-03", name: "ClusterIP Isolation", status: "PASS" },
+      { code: "AUD-04", name: "Explicit Image Tag (:v1)", status: "PASS" },
+      { code: "AUD-05", name: "Disk Capacity (<80%)", status: "PASS" },
+    ];
+
+    return (
+      <div className="project-visual ops-visual" aria-hidden="true">
+        <div className="visual-topbar">
+          <span>AUTOOPS / INFRASTRUCTURE</span>
+          <span>BAU &amp; COMPLIANCE</span>
+        </div>
+
+        <div className="ops-header">
+          <div>
+            <span>SECURITY AUDIT REPORT</span>
+            <strong>payment-api:v1</strong>
+          </div>
+          <ShieldCheck size={24} strokeWidth={1.6} />
+        </div>
+
+        <div className="ops-controls">
+          {auditControls.map((control) => (
+            <div className="ops-control-row" key={control.code}>
+              <span className="ops-control-code">{control.code}</span>
+              <span className="ops-control-name">{control.name}</span>
+              <span className="ops-control-status">{control.status}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="ops-status">
+          <span>DOCKER · K8S · BASH · TERRAFORM</span>
+          <span>5/5 PASSED</span>
         </div>
       </div>
     );
