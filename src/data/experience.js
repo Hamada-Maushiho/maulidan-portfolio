@@ -5,7 +5,7 @@ export const experiences = [
     type: "PROFESSIONAL EXPERIENCE",
     organization: "PT Dexco Edu Indonesia",
     role: "Database Administrator Assistant",
-    period: "August — October 2026",
+    period: "August - October 2026",
     location: "Indonesia",
     description:
       "Supported the development of a web-based psychological assessment platform by designing database structures, preparing assessment data, and coordinating backend data readiness for digital testing workflows.",
@@ -46,7 +46,7 @@ export const experiences = [
     type: "PROFESSIONAL DEVELOPMENT",
     organization: "Bangkit Academy by GoTo x Google (MSIB)",
     role: "Machine Learning Cohort Participant",
-    period: "February — July 2024",
+    period: "February - July 2024",
     location: "Indonesia",
     description:
       "Completed an intensive six-month national technology readiness program led by Google, GoTo, and Traveloka, combining applied machine learning coursework, engineering best practices, and cross-functional product delivery.",
@@ -84,8 +84,8 @@ export const experiences = [
     number: "03",
     type: "ACADEMIC EXPERIENCE",
     organization: "Universitas AMIKOM Yogyakarta",
-    role: "Teaching Assistant — Big Data & Data Analytics",
-    period: "February — July 2024",
+    role: "Teaching Assistant, Big Data & Data Analytics",
+    period: "February - July 2024",
     location: "Yogyakarta, Indonesia",
     description:
       "Assisted lecturers in delivering Big Data and Data Analytics courses, supporting students through foundational concepts and hands-on data exercises.",

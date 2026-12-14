@@ -1,16 +1,12 @@
 import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  Search,
-  ArrowUpRight,
-  Award,
-  ExternalLink,
-  FileText,
-  X,
-  Filter,
-  ShieldCheck,
-} from "lucide-react";
 
+import {
+  CloseIcon,
+  DocumentIcon,
+  ExternalIcon,
+  SearchIcon,
+} from "../components/Icons.jsx";
 import {
   certifications,
   certificationCategories,
@@ -24,6 +20,7 @@ function Certifications() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState(null);
+  const [pdfStatus, setPdfStatus] = useState("idle");
   const [showAll, setShowAll] = useState(false);
 
   const dialogRef = useRef(null);
@@ -60,7 +57,21 @@ function Certifications() {
 
   const visibleCertificates = showAll ? filtered : filtered.slice(0, 8);
 
-  const closeCertificate = () => setSelected(null);
+  const openCertificate = (item) => {
+    setSelected(item);
+    setPdfStatus("loading");
+  };
+
+  const closeCertificate = () => {
+    setSelected(null);
+    setPdfStatus("idle");
+  };
+
+  const resetFilters = () => {
+    setSearch("");
+    setCategory("All");
+    setShowAll(false);
+  };
 
   useModalAccessibility({
     isOpen: Boolean(selected),
@@ -77,223 +88,242 @@ function Certifications() {
     <section
       id="certifications"
       className="certifications section-container"
+      aria-labelledby="certifications-heading"
     >
-      <div className="section-heading">
-        <span className="section-number">06 / CERTIFICATIONS</span>
-        <span className="section-label">CONTINUOUS LEARNING</span>
+      <div className="section-header">
+        <span className="section-index">06 / CERTIFICATIONS</span>
+        <span className="section-kicker">Courses &amp; Credentials</span>
       </div>
 
-      <div className="certifications-intro">
+      <div className="certifications-head">
         <div>
-          <p className="eyebrow">COURSES &amp; CREDENTIALS</p>
-          <h2>
-            Knowledge built
-            <br />
-            <span>through learning.</span>
+          <h2 id="certifications-heading" className="certifications-title">
+            Knowledge built through learning.
           </h2>
+          <p className="certifications-summary">
+            Original course certificates and academic awards covering data
+            analytics, mathematics, machine learning, and software tooling.
+          </p>
         </div>
 
-        <p>
-          A collection of professional courses and achievements reflecting my
-          continuous exploration of technology, data, and problem-solving.
-        </p>
+        <dl className="certification-stats">
+          <div>
+            <dd>{certifications.length}</dd>
+            <dt>Documents</dt>
+          </div>
+          <div>
+            <dd>{featuredCertifications.length}</dd>
+            <dt>Featured</dt>
+          </div>
+          <div>
+            <dd>{issuerCount}</dd>
+            <dt>Issuers</dt>
+          </div>
+        </dl>
       </div>
 
-      <div className="certification-stats">
-        <div>
-          <strong>{certifications.length}</strong>
-          <span>TOTAL DOCUMENTS</span>
+      <div className="cert-subsection">
+        <div className="cert-subhead">
+          <h3>Featured credentials</h3>
+          <span>Core highlights</span>
         </div>
 
-        <div>
-          <strong>{featuredCertifications.length}</strong>
-          <span>KEY CREDENTIALS</span>
-        </div>
+        <div className="featured-grid">
+          {featuredCertifications.map((item, index) => (
+            <button
+              className="featured-card"
+              key={item.id}
+              type="button"
+              onClick={() => openCertificate(item)}
+              aria-label={`Open certificate: ${item.title}`}
+            >
+              <div className="featured-card-top">
+                <span className="cert-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="cert-year">{item.year}</span>
+              </div>
 
-        <div>
-          <strong>{issuerCount}</strong>
-          <span>ISSUING ORGANIZATIONS</span>
-        </div>
-      </div>
-
-      {/* FEATURED CERTIFICATES */}
-      <div className="certification-subheading">
-        <div>
-          <span className="section-number">01 / SELECTED CREDENTIALS</span>
-          <h3>Featured certifications</h3>
-        </div>
-
-        <span className="featured-count">CORE HIGHLIGHTS</span>
-      </div>
-
-      <div className="featured-grid">
-        {featuredCertifications.map((item, index) => (
-          <button
-            className="featured-certificate"
-            key={item.id}
-            type="button"
-            onClick={() => setSelected(item)}
-            aria-label={`View certificate: ${item.title}`}
-          >
-            <div className="certificate-card-top">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <Award size={21} strokeWidth={1.5} aria-hidden="true" />
-            </div>
-
-            <div className="certificate-card-content">
-              <span className="certificate-category">{item.category}</span>
-              <h4>{item.title}</h4>
-              <p>
+              <span className="cert-cat">{item.category}</span>
+              <span className="featured-card-title">{item.title}</span>
+              <span className="featured-card-issuer">
                 {item.issuer}
                 {item.platform ? ` · ${item.platform}` : ""}
-              </p>
-            </div>
-
-            <div className="certificate-card-bottom">
-              <span>{item.year}</span>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </div>
-          </button>
-        ))}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* COMPLETE CERTIFICATE LIBRARY */}
-      <div className="certification-library">
-        <div className="certification-subheading">
-          <div>
-            <span className="section-number">02 / COMPLETE COLLECTION</span>
-            <h3>Certification library</h3>
-          </div>
-
-          <span className="featured-count" aria-live="polite">
-            {filtered.length} DOCUMENTS
+      <div className="cert-subsection">
+        <div className="cert-subhead">
+          <h3>Complete certificate library</h3>
+          <span aria-live="polite">
+            {filtered.length} of {certifications.length} documents
           </span>
         </div>
 
-        <div className="certification-controls">
-          <label className="certification-search">
-            <Search size={17} aria-hidden="true" />
-            <input
-              type="search"
-              placeholder="Search certificates, issuers, or platforms..."
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-                setShowAll(true);
-              }}
-              aria-label="Search certificates, issuers, or platforms"
-            />
-          </label>
+        <div className="cert-controls">
+          <div className="cert-search-field">
+            <label htmlFor="cert-search-input" className="cert-search-label">
+              Search certificates
+            </label>
+            <div className="cert-search-box">
+              <span className="cert-search-icon">
+                <SearchIcon size={16} />
+              </span>
+              <input
+                id="cert-search-input"
+                type="search"
+                placeholder="Title, issuer, platform, or credential ID"
+                value={search}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setShowAll(true);
+                }}
+              />
+              {search && (
+                <button
+                  type="button"
+                  className="cert-clear-btn"
+                  onClick={() => setSearch("")}
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
 
-          <label className="certification-filter">
-            <Filter size={15} aria-hidden="true" />
-            <select
-              value={category}
-              onChange={(event) => {
-                setCategory(event.target.value);
-                setShowAll(true);
-              }}
-              aria-label="Filter certificates by category"
-            >
-              {certificationCategories.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div
+            className="cert-filter-bar"
+            role="group"
+            aria-label="Filter certificates by category"
+          >
+            {certificationCategories.map((cat) => {
+              const isActive = category === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  className={
+                    isActive ? "filter-pill active" : "filter-pill"
+                  }
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    setCategory(cat);
+                    setShowAll(true);
+                  }}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="certification-list" aria-live="polite">
+        <div className="cert-list" aria-live="polite">
           {visibleCertificates.map((item) => (
-            <article className="certification-row" key={item.id}>
-              <div className="certification-row-icon" aria-hidden="true">
-                <FileText size={19} strokeWidth={1.5} />
+            <article className="cert-row" key={item.id}>
+              <div className="cert-row-main">
+                <span className="cert-row-icon">
+                  <DocumentIcon size={16} />
+                </span>
+                <div className="cert-row-text">
+                  <h4>{item.title}</h4>
+                  <p>
+                    {item.issuer}
+                    {item.platform ? ` (${item.platform})` : ""} &middot;{" "}
+                    {item.year}
+                    {item.credentialLabel ? ` · ${item.credentialLabel}` : ""}
+                  </p>
+                </div>
               </div>
 
-              <div className="certification-row-content">
-                <h4>{item.title}</h4>
-                <p>
-                  {item.issuer}
-                  {item.platform ? ` (${item.platform})` : ""} · {item.year}
-                  {item.credentialLabel ? ` · ${item.credentialLabel}` : ""}
-                </p>
+              <div className="cert-row-end">
+                <span className="cert-row-cat">{item.category}</span>
+                <button
+                  type="button"
+                  className="cert-open-btn"
+                  onClick={() => openCertificate(item)}
+                  aria-label={`Open PDF for ${item.title}`}
+                >
+                  Open PDF
+                </button>
               </div>
-
-              <span className="certification-row-category">
-                {item.category}
-              </span>
-
-              <button
-                className="certificate-open-button"
-                type="button"
-                onClick={() => setSelected(item)}
-                aria-label={`View ${item.title}`}
-              >
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </button>
             </article>
           ))}
 
           {filtered.length === 0 && (
-            <div className="certification-empty">
-              <Search size={25} aria-hidden="true" />
-              <p>No certificates found.</p>
-              <span>Try another keyword or category.</span>
+            <div className="cert-empty" role="status">
+              <p className="cert-empty-title">
+                No certificates match{" "}
+                {search.trim() ? `"${search.trim()}"` : "this filter"}
+                {category !== "All" ? ` in ${category}` : ""}.
+              </p>
+              <p className="cert-empty-hint">
+                Clear the search term or switch back to All categories to view
+                all {certifications.length} documents.
+              </p>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={resetFilters}
+              >
+                Reset filters
+              </button>
             </div>
           )}
         </div>
 
         {filtered.length > 8 && (
-          <button
-            className="certification-more"
-            type="button"
-            onClick={() => setShowAll((current) => !current)}
-            aria-expanded={showAll}
-          >
-            {showAll ? "Show less" : "View all certificates"}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </button>
+          <div className="cert-more-wrap">
+            <button
+              className="btn-secondary"
+              type="button"
+              onClick={() => setShowAll((current) => !current)}
+              aria-expanded={showAll}
+            >
+              {showAll
+                ? "Show fewer certificates"
+                : `Show all ${filtered.length} certificates`}
+            </button>
+          </div>
         )}
       </div>
 
-      <div className="certification-note">
-        <ShieldCheck size={19} aria-hidden="true" />
-        <p>
-          Certificates are provided as original documents. Verification links
-          are available where supported by the issuing platform.
-        </p>
-      </div>
+      <p className="cert-footnote">
+        All certificates are hosted as original PDF documents. External
+        verification links are included for Coursera credentials.
+      </p>
 
-      {/* CERTIFICATE VIEWER */}
       {selected &&
         createPortal(
           <div
-            className="certificate-modal"
+            className="cert-modal"
             onClick={closeCertificate}
             role="presentation"
           >
             <div
               ref={dialogRef}
-              className="certificate-modal-content"
+              className="cert-modal-dialog"
               onClick={(event) => event.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              aria-labelledby="certificate-modal-title"
-              aria-describedby="certificate-modal-description"
+              aria-labelledby="cert-modal-title"
+              aria-describedby="cert-modal-desc"
               tabIndex={-1}
             >
-              <div className="certificate-modal-header">
-                <div>
-                  <span className="section-number">CERTIFICATE DETAILS</span>
-                  <h3 id="certificate-modal-title">{selected.title}</h3>
-                  <p id="certificate-modal-description">
+              <div className="cert-modal-header">
+                <div className="cert-modal-heading">
+                  <span className="cert-num">Certificate document</span>
+                  <h3 id="cert-modal-title">{selected.title}</h3>
+                  <p id="cert-modal-desc">
                     {selected.issuer}
-                    {selected.platform ? ` · ${selected.platform}` : ""} ·{" "}
+                    {selected.platform ? ` · ${selected.platform}` : ""} &middot;{" "}
                     {selected.year}
                   </p>
                   {selected.credentialLabel && (
-                    <p className="certificate-credential-label">
+                    <p className="cert-credential-note">
                       {selected.credentialLabel}
                     </p>
                   )}
@@ -301,49 +331,81 @@ function Certifications() {
 
                 <button
                   ref={closeButtonRef}
-                  className="certificate-modal-close"
+                  className="modal-close-btn"
                   type="button"
                   onClick={closeCertificate}
                   aria-label="Close certificate viewer"
                 >
-                  <X size={20} aria-hidden="true" />
+                  <CloseIcon size={18} />
                 </button>
               </div>
 
-              <iframe
-                className="certificate-pdf-viewer"
-                src={`${selected.file}#toolbar=1&navpanes=0`}
-                title={`PDF certificate: ${selected.title}`}
-              />
+              <div className="cert-pdf-frame">
+                {pdfStatus === "loading" && (
+                  <div className="cert-pdf-status" role="status" aria-live="polite">
+                    Loading PDF preview...
+                  </div>
+                )}
 
-              <p className="certificate-mobile-note">
-                If the embedded PDF preview does not display on your mobile
-                browser, tap &ldquo;Open PDF&rdquo; below to view the full
-                document directly.
+                {pdfStatus === "error" ? (
+                  <div className="cert-pdf-error" role="alert">
+                    <p>Inline PDF preview could not be loaded in this browser.</p>
+                    <a
+                      className="btn-primary"
+                      href={selected.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Open PDF directly</span>
+                      <ExternalIcon size={14} />
+                    </a>
+                  </div>
+                ) : (
+                  <iframe
+                    className="cert-pdf-viewer"
+                    src={`${selected.file}#toolbar=1&navpanes=0`}
+                    title={`PDF certificate: ${selected.title}`}
+                    width="100%"
+                    height="480"
+                    onLoad={() => setPdfStatus("ready")}
+                    onError={() => setPdfStatus("error")}
+                  />
+                )}
+              </div>
+
+              <p className="cert-mobile-hint">
+                If your mobile browser does not render embedded PDFs, select
+                &ldquo;Open PDF&rdquo; below to view the full document.
               </p>
 
-              <div className="certificate-modal-actions">
+              <div className="cert-modal-actions">
                 <a
-                  className="certificate-primary-action"
+                  className="btn-primary"
                   href={selected.file}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Open PDF <ExternalLink size={15} aria-hidden="true" />
+                  <span>Open PDF</span>
+                  <ExternalIcon size={14} />
                 </a>
 
                 {hasCourseraVerification && (
                   <a
+                    className="btn-secondary"
                     href={`https://coursera.org/verify/${selected.credentialId}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Verify credential{" "}
-                    <ShieldCheck size={15} aria-hidden="true" />
+                    <span>Verify on Coursera</span>
+                    <ExternalIcon size={14} />
                   </a>
                 )}
 
-                <button type="button" onClick={closeCertificate}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={closeCertificate}
+                >
                   Close
                 </button>
               </div>

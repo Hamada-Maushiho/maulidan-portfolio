@@ -128,7 +128,7 @@ export const projects = [
     approach: [
       "Containerized a mock Payment Health API in Python using Docker (payment-api:v1) and deployed it to a Kubernetes cluster (kind, kubectl) on Ubuntu Linux with 2 active Pod replicas for high availability and ClusterIP internal service isolation.",
       "Performed routine Linux system and network diagnostics using df, free, ss, ping, and curl to verify resource health, active sockets, and internal service availability.",
-      "Developed a modular Bash automation script (bau_maintenance.sh) utilizing variables, functions, loops, and real-time timestamp logging to automate daily BAU tasks—including disk threshold monitoring (<80%), RAM checks, multi-host network diagnostics with TCP fallback, and automated temporary file cleanup—supported by Linux Cron scheduling and a GitHub Actions CI validation workflow.",
+      "Developed a modular Bash automation script (bau_maintenance.sh) utilizing variables, functions, loops, and real-time timestamp logging to automate daily BAU tasks, including disk threshold monitoring (<80%), RAM checks, multi-host network diagnostics with TCP fallback, and automated temporary file cleanup, supported by Linux Cron scheduling and a GitHub Actions CI validation workflow.",
       "Engineered a Python automated risk and security audit tool (security_audit.py) validating 5 compliance controls (AUD-01 to AUD-05: cluster node readiness, pod availability, internal service exposure, explicit container image tagging, and disk capacity) and generating timestamped CSV audit reports with remediation guidance.",
       "Complemented the automation workflow with AWS Terraform Infrastructure-as-Code templates (EC2, VPC, Security Group) and operational SOP documentation for corporate governance.",
     ],
@@ -143,7 +143,7 @@ export const projects = [
       "Cron",
     ],
     metrics: [
-      { value: "5 Controls", label: "Compliance checks (AUD-01–05)" },
+      { value: "5 Controls", label: "Compliance checks (AUD-01 to 05)" },
       { value: "2 Replicas", label: "Kubernetes HA pods" },
       { value: "<80%", label: "Disk threshold guard" },
     ],

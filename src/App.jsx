@@ -1,13 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
-  ArrowUpRight,
-  Sun,
-  Moon,
-  Menu,
-  X,
-} from "lucide-react";
-
+  HomeIcon,
+  ProjectsIcon,
+  CareerIcon,
+  CertsIcon,
+  ContactIcon,
+  ExternalIcon,
+  SectionsIcon,
+  CloseIcon,
+  SunIcon,
+  MoonIcon,
+} from "./components/Icons.jsx";
 import About from "./sections/About.jsx";
 import Skills from "./sections/Skills.jsx";
 import Projects from "./sections/Projects.jsx";
@@ -16,9 +19,18 @@ import Education from "./sections/Education.jsx";
 import Certifications from "./sections/Certifications.jsx";
 import Contact from "./sections/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-import { navigationItems } from "./data/profile";
+import { contactInfo, mobileTabItems, navigationItems } from "./data/profile";
+import { certifications } from "./data/certifications";
 
 import "./App.css";
+
+const TAB_ICONS = {
+  home: HomeIcon,
+  projects: ProjectsIcon,
+  career: CareerIcon,
+  certs: CertsIcon,
+  contact: ContactIcon,
+};
 
 const THEME_STORAGE_KEY = "portfolio-theme";
 
@@ -37,10 +49,10 @@ function getInitialTheme() {
 
 function App() {
   const [theme, setTheme] = useState(getInitialTheme);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
+  const drawerTriggerRef = useRef(null);
 
-  // Apply and persist selected theme + sync browser theme-color
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
 
@@ -55,23 +67,27 @@ function App() {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
-      // Ignore storage write errors.
+      // Ignore storage access errors in restricted environments.
     }
   }, [theme]);
 
-  // Close mobile menu on Escape or when resizing to desktop width
+  const toggleTheme = () => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  };
+
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    if (!drawerOpen) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        setDrawerOpen(false);
+        drawerTriggerRef.current?.focus();
       }
     };
 
     const handleResize = () => {
-      if (window.innerWidth > 768) {
-        setMenuOpen(false);
+      if (window.innerWidth >= 900) {
+        setDrawerOpen(false);
       }
     };
 
@@ -82,14 +98,14 @@ function App() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", handleResize);
     };
-  }, [menuOpen]);
+  }, [drawerOpen]);
 
-  // Track active section for navbar indicator
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return undefined;
 
-    const sectionElements = navigationItems
-      .map((item) => document.getElementById(item.id))
+    const trackedIds = ["top", ...navigationItems.map((item) => item.id)];
+    const sectionElements = trackedIds
+      .map((id) => document.getElementById(id))
       .filter(Boolean);
 
     if (sectionElements.length === 0) return undefined;
@@ -105,8 +121,8 @@ function App() {
         }
       },
       {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.1, 0.35, 0.6],
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: [0.05, 0.25, 0.5],
       }
     );
 
@@ -115,155 +131,209 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
-  const toggleTheme = () => {
-    setTheme((current) => (current === "light" ? "dark" : "light"));
+  const closeDrawer = () => {
+    setDrawerOpen(false);
   };
 
   return (
     <div className="portfolio" id="top">
+      <div className="hero-wash" aria-hidden="true" />
+
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
 
-      {/* NAVIGATION */}
-      <header className="navbar">
-        <a
-          href="#top"
-          className="brand"
-          aria-label="Maulidan home"
-          onClick={closeMenu}
-        >
-          M<span>.</span>
-        </a>
-
-        <nav
-          id="primary-navigation"
-          className={menuOpen ? "nav-links open" : "nav-links"}
-          aria-label="Main navigation"
-        >
-          {navigationItems.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.href}
-                className={isActive ? "active" : undefined}
-                aria-current={isActive ? "location" : undefined}
-                onClick={closeMenu}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-
+      <header className="site-header">
+        <div className="header-inner">
           <a
-            href="#contact"
-            className="nav-mobile-contact"
-            onClick={closeMenu}
+            href="#top"
+            className="brand"
+            aria-label="Maulidan home"
+            onClick={closeDrawer}
           >
-            Let&apos;s talk
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        </nav>
-
-        <div className="nav-actions">
-          {/* THEME TOGGLE */}
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={
-              theme === "light"
-                ? "Switch to dark mode"
-                : "Switch to light mode"
-            }
-            title={theme === "light" ? "Dark mode" : "Light mode"}
-          >
-            {theme === "light" ? (
-              <Moon size={19} aria-hidden="true" />
-            ) : (
-              <Sun size={19} aria-hidden="true" />
-            )}
-          </button>
-
-          {/* CONTACT BUTTON */}
-          <a href="#contact" className="nav-contact">
-            Let&apos;s talk
-            <ArrowUpRight size={16} aria-hidden="true" />
+            M<span className="brand-dot">.</span>
           </a>
 
-          {/* MOBILE MENU */}
-          <button
-            type="button"
-            className="mobile-menu"
-            onClick={() => setMenuOpen((current) => !current)}
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="primary-navigation"
-          >
-            {menuOpen ? (
-              <X size={22} aria-hidden="true" />
-            ) : (
-              <Menu size={22} aria-hidden="true" />
-            )}
-          </button>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navigationItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={isActive ? "nav-link active" : "nav-link"}
+                  aria-current={isActive ? "location" : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "dark"
+                  ? "Switch to light theme"
+                  : "Switch to dark theme"
+              }
+              title={
+                theme === "dark"
+                  ? "Switch to light theme"
+                  : "Switch to dark theme"
+              }
+            >
+              {theme === "dark" ? <SunIcon size={17} /> : <MoonIcon size={17} />}
+            </button>
+
+            <a href="#contact" className="header-cta">
+              Email Maulidan
+            </a>
+
+            <button
+              ref={drawerTriggerRef}
+              type="button"
+              className="drawer-toggle"
+              onClick={() => setDrawerOpen((current) => !current)}
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-section-drawer"
+              aria-label={drawerOpen ? "Close section menu" : "Open section menu"}
+            >
+              {drawerOpen ? <CloseIcon size={16} /> : <SectionsIcon size={16} />}
+              <span>{drawerOpen ? "Close" : "Sections"}</span>
+            </button>
+          </div>
         </div>
+
+        {drawerOpen && (
+          <nav
+            id="mobile-section-drawer"
+            className="mobile-drawer"
+            aria-label="All portfolio sections"
+          >
+            {navigationItems.map((item, index) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={isActive ? "drawer-link active" : "drawer-link"}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={closeDrawer}
+                >
+                  <span className="drawer-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+        )}
       </header>
 
-      {menuOpen && (
+      {drawerOpen && (
         <div
-          className="nav-backdrop"
+          className="drawer-backdrop"
           aria-hidden="true"
-          onClick={closeMenu}
+          onClick={closeDrawer}
         />
       )}
 
-      {/* MAIN CONTENT */}
-      <main id="main-content">
-        {/* HERO */}
-        <section className="hero section-container">
-          <div className="hero-topline">
-            <span className="availability">
-              <span className="status-dot" aria-hidden="true" />
-              OPEN TO OPPORTUNITIES
-            </span>
+      <main id="main-content" tabIndex={-1}>
+        <section className="hero section-container" aria-labelledby="hero-heading">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <p className="hero-context">
+                Maulidan &middot; Data Analytics, Database &amp; Machine Learning
+              </p>
 
-            <span className="hero-location">INDONESIA · GMT+7</span>
-          </div>
+              <h1 id="hero-heading" className="hero-title">
+                Turning ideas into{" "}
+                <span className="hero-title-accent">meaningful</span> solutions.
+              </h1>
 
-          <div className="hero-content">
-            <p className="eyebrow">
-              HELLO, I&apos;M MAULIDAN — DATA, DATABASE &amp; ML
-            </p>
-
-            <h1>
-              Turning ideas
-              <br />
-              into <span>meaningful</span>
-              <br />
-              solutions.
-            </h1>
-
-            <div className="hero-bottom">
               <p className="hero-description">
                 Informatics graduate focused on data analytics, relational
-                database management, and machine learning — building structured
+                database management, and machine learning, building structured
                 systems that turn complex data into clear decisions.
               </p>
 
-              <div className="hero-cta-group">
-                <a href="#projects" className="explore-link">
-                  Explore my work
-                  <ArrowDown size={17} aria-hidden="true" />
+              <div className="hero-actions">
+                <a href="#projects" className="btn-primary">
+                  View selected projects
+                </a>
+                <a href="#certifications" className="btn-secondary">
+                  Browse {certifications.length} certificates
                 </a>
               </div>
             </div>
+
+            <aside className="hero-dossier" aria-label="Profile summary">
+              <div className="dossier-top">
+                <span className="dossier-status">
+                  <span className="status-indicator" aria-hidden="true" />
+                  Open to opportunities
+                </span>
+                <span className="dossier-meta">Jakarta &middot; GMT+7</span>
+              </div>
+
+              <dl className="dossier-list">
+                <div className="dossier-row">
+                  <dt>Education</dt>
+                  <dd>
+                    Bachelor of Informatics, Universitas AMIKOM Yogyakarta
+                  </dd>
+                </div>
+
+                <div className="dossier-row">
+                  <dt>Academic standing</dt>
+                  <dd>GPA 3.89 / 4.00 (Graduated Oct 2026)</dd>
+                </div>
+
+                <div className="dossier-row">
+                  <dt>Recent role</dt>
+                  <dd>
+                    Database Administrator Assistant, PT Dexco Edu Indonesia
+                  </dd>
+                </div>
+
+                <div className="dossier-row">
+                  <dt>Primary stack</dt>
+                  <dd>PostgreSQL, Supabase, Python, Power BI, YOLOv8</dd>
+                </div>
+              </dl>
+
+              <div className="dossier-links">
+                <a
+                  href={contactInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dossier-link"
+                >
+                  <span>GitHub</span>
+                  <ExternalIcon size={13} />
+                </a>
+                <a
+                  href={contactInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dossier-link"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalIcon size={13} />
+                </a>
+                <a href={`mailto:${contactInfo.email}`} className="dossier-link">
+                  <span>Email</span>
+                </a>
+              </div>
+            </aside>
           </div>
         </section>
 
-        {/* PORTFOLIO SECTIONS */}
         <About />
         <Skills />
         <Projects />
@@ -274,6 +344,27 @@ function App() {
       </main>
 
       <Footer />
+
+      <nav className="mobile-tabbar" aria-label="Primary mobile navigation">
+        {mobileTabItems.map((tab) => {
+          const Icon = TAB_ICONS[tab.icon];
+          const isActive = tab.sections.includes(activeSection);
+
+          return (
+            <a
+              key={tab.id}
+              href={tab.href}
+              className={isActive ? "tabbar-item active" : "tabbar-item"}
+              aria-current={isActive ? "location" : undefined}
+              onClick={closeDrawer}
+            >
+              <span className="tabbar-indicator" aria-hidden="true" />
+              <Icon size={19} />
+              <span className="tabbar-label">{tab.label}</span>
+            </a>
+          );
+        })}
+      </nav>
     </div>
   );
 }

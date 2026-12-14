@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Copy, Check } from "lucide-react";
-
+import { CheckIcon, CopyIcon, ExternalIcon } from "../components/Icons.jsx";
 import { contactInfo } from "../data/profile";
 import "./Contact.css";
 
@@ -28,74 +27,91 @@ function Contact() {
       copyTimerRef.current = window.setTimeout(() => {
         setCopied(false);
         copyTimerRef.current = null;
-      }, 2000);
+      }, 2400);
     } catch {
       window.location.href = `mailto:${contactInfo.email}`;
     }
   }
 
   return (
-    <section id="contact" className="contact section-container">
-      <div className="section-heading">
-        <span className="section-number">07 / GET IN TOUCH</span>
-        <span className="section-label">CONTACT</span>
+    <section
+      id="contact"
+      className="contact section-container"
+      aria-labelledby="contact-heading"
+    >
+      <div className="section-header">
+        <span className="section-index">07 / CONTACT</span>
+        <span className="section-kicker">Direct Channels</span>
       </div>
 
-      <div className="contact-content">
-        <div className="contact-heading">
-          <p className="eyebrow">HAVE A PROJECT OR OPPORTUNITY?</p>
-
-          <h2>
-            Let&apos;s create
-            <br />
-            something <span>meaningful.</span>
+      <div className="contact-layout">
+        <div className="contact-copy">
+          <h2 id="contact-heading" className="contact-title">
+            Let&apos;s build something useful together.
           </h2>
-        </div>
-
-        <div className="contact-description">
-          <p>
-            I&apos;m always open to exploring new opportunities, collaborating
-            on interesting projects, and connecting with people who share a
-            passion for technology, data, and creative problem-solving.
+          <p className="contact-description">
+            Open to data analytics, database engineering, and machine learning
+            roles, project collaborations, and technical discussions.
           </p>
 
+          <div className="contact-primary-actions">
+            <a href={`mailto:${contactInfo.email}`} className="btn-primary">
+              Send an email
+            </a>
+
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={copyEmail}
+              aria-live="polite"
+            >
+              {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
+              <span>{copied ? "Email copied" : "Copy email address"}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="contact-links-card" aria-label="Direct contact links">
+          <a href={`mailto:${contactInfo.email}`} className="contact-link-row">
+            <div>
+              <span className="contact-link-label">Email</span>
+              <span className="contact-link-value">{contactInfo.email}</span>
+            </div>
+            <span className="contact-link-action">Mail</span>
+          </a>
+
           <a
-            href={`mailto:${contactInfo.email}`}
-            className="contact-email-link"
+            href={contactInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-link-row"
           >
-            {contactInfo.email}
-            <ArrowUpRight size={18} aria-hidden="true" />
+            <div>
+              <span className="contact-link-label">GitHub</span>
+              <span className="contact-link-value">github.com/Hamada-Maushiho</span>
+            </div>
+            <span className="contact-link-action">
+              <span>Open</span>
+              <ExternalIcon size={13} />
+            </span>
+          </a>
+
+          <a
+            href={contactInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-link-row"
+          >
+            <div>
+              <span className="contact-link-label">LinkedIn</span>
+              <span className="contact-link-value">linkedin.com/in/maulidanqa</span>
+            </div>
+            <span className="contact-link-action">
+              <span>Open</span>
+              <ExternalIcon size={13} />
+            </span>
           </a>
         </div>
-      </div>
-
-      <div className="contact-bottom">
-        <div>
-          <span className="contact-caption">PREFER TO REACH ME DIRECTLY?</span>
-
-          <button
-            type="button"
-            className="copy-email-button"
-            onClick={copyEmail}
-            aria-live="polite"
-          >
-            {copied ? (
-              <Check size={17} aria-hidden="true" />
-            ) : (
-              <Copy size={17} aria-hidden="true" />
-            )}
-
-            {copied ? "Email copied!" : "Copy email address"}
-          </button>
-        </div>
-
-        <a
-          href={`mailto:${contactInfo.email}`}
-          className="contact-primary-button"
-        >
-          Start a conversation
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
       </div>
     </section>
   );

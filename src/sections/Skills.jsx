@@ -1,73 +1,79 @@
-import {
-  Database,
-  ChartNoAxesCombined,
-  BrainCircuit,
-  Code2,
-  Palette,
-  Workflow,
-} from "lucide-react";
-
 import { skillGroups } from "../data/profile";
 import "./Skills.css";
 
-const skillIcons = {
-  analytics: ChartNoAxesCombined,
-  database: Database,
-  ml: BrainCircuit,
-  development: Code2,
-  processing: Workflow,
-  design: Palette,
-};
-
 function Skills() {
+  const coreSkills = skillGroups.filter((group) => group.tier === "core");
+  const supportingSkills = skillGroups.filter(
+    (group) => group.tier === "supporting"
+  );
+
   return (
-    <section id="expertise" className="skills section-container">
-      <div className="section-heading">
-        <span className="section-number">02 / EXPERTISE</span>
-        <span className="section-label">WHAT I WORK WITH</span>
+    <section
+      id="expertise"
+      className="skills section-container"
+      aria-labelledby="skills-heading"
+    >
+      <div className="section-header">
+        <span className="section-index">02 / EXPERTISE</span>
+        <span className="section-kicker">Tools &amp; Capabilities</span>
       </div>
 
-      <div className="skills-intro">
-        <div>
-          <p className="eyebrow">TOOLS &amp; CAPABILITIES</p>
-          <h2>
-            A multidisciplinary
-            <br />
-            <span>skill set.</span>
-          </h2>
-        </div>
-
-        <p>
+      <div className="skills-head">
+        <h2 id="skills-heading" className="skills-title">
+          A multidisciplinary skill set.
+        </h2>
+        <p className="skills-summary">
           A combination of analytical thinking, technical knowledge, and
-          creative problem-solving across different areas of technology.
+          practical problem-solving across data, databases, and applied machine
+          learning.
         </p>
       </div>
 
-      <div className="skills-grid">
-        {skillGroups.map((group) => {
-          const Icon = skillIcons[group.iconName] || Code2;
+      <div className="skills-core-grid">
+        {coreSkills.map((group) => (
+          <article className="skill-core-card" key={group.number}>
+            <div className="skill-core-top">
+              <span className="skill-number">{group.number}</span>
+              <span className="skill-tier-label">Core focus</span>
+            </div>
 
-          return (
-            <article className="skill-card" key={group.number}>
-              <div className="skill-card-top">
-                <span>
-                  {group.number} / {String(skillGroups.length).padStart(2, "0")}
+            <h3>{group.title}</h3>
+            <p className="skill-desc">{group.description}</p>
+
+            <div className="meta-tags">
+              {group.skills.map((skill) => (
+                <span className="meta-tag" key={skill}>
+                  {skill}
                 </span>
-                <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="skills-supporting" aria-label="Supporting capabilities">
+        <div className="skills-supporting-label">Supporting disciplines</div>
+
+        <div className="skills-ledger">
+          {supportingSkills.map((group) => (
+            <article className="skill-ledger-row" key={group.number}>
+              <div className="skill-ledger-identity">
+                <span className="skill-number">{group.number}</span>
+                <h3>{group.title}</h3>
               </div>
 
-              <h3>{group.title}</h3>
+              <p className="skill-ledger-desc">{group.description}</p>
 
-              <p className="skill-description">{group.description}</p>
-
-              <div className="skill-tags">
+              <div className="meta-tags skill-ledger-tags">
                 {group.skills.map((skill) => (
-                  <span key={skill}>{skill}</span>
+                  <span className="meta-tag" key={skill}>
+                    {skill}
+                  </span>
                 ))}
               </div>
             </article>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

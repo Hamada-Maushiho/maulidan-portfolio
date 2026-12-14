@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, Code2, BriefcaseBusiness } from "lucide-react";
+import { ExternalIcon } from "./Icons.jsx";
 import { contactInfo } from "../data/profile";
 import "./Footer.css";
 
@@ -7,48 +7,37 @@ const CURRENT_YEAR = new Date().getFullYear();
 function Footer() {
   return (
     <footer className="site-footer section-container">
-      <div className="footer-main">
-        <a href="#top" className="brand" aria-label="Back to top">
-          M<span>.</span>
-        </a>
+      <div className="footer-inner">
+        <div className="footer-left">
+          <a href="#top" className="footer-brand" aria-label="Maulidan home">
+            M<span className="brand-dot">.</span>
+          </a>
+          <p className="footer-copy">
+            &copy; {CURRENT_YEAR} Maulidan. Data Analytics, Database &amp; Machine
+            Learning.
+          </p>
+        </div>
 
-        <p>Exploring ideas. Building meaningful data &amp; AI solutions.</p>
-
-        <div className="footer-socials" aria-label="Social links">
+        <div className="footer-links">
           <a
             href={contactInfo.github}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Code2 size={16} aria-hidden="true" />
             <span>GitHub</span>
+            <ExternalIcon size={12} />
           </a>
-
           <a
             href={contactInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <BriefcaseBusiness size={16} aria-hidden="true" />
             <span>LinkedIn</span>
+            <ExternalIcon size={12} />
           </a>
-
-          <a href={`mailto:${contactInfo.email}`}>
-            <Mail size={16} aria-hidden="true" />
-            <span>Email</span>
-          </a>
+          <a href={`mailto:${contactInfo.email}`}>Email</a>
+          <a href="#top">Back to top</a>
         </div>
-      </div>
-
-      <div className="footer-bottom">
-        <span>© {CURRENT_YEAR} Maulidan. All rights reserved.</span>
-
-        <span>Designed &amp; built with curiosity.</span>
-
-        <a href="#top" className="back-to-top">
-          Back to top
-          <ArrowUp size={15} aria-hidden="true" />
-        </a>
       </div>
     </footer>
   );

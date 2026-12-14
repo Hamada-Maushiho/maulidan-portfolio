@@ -1,138 +1,113 @@
-/* ========================================
-   CONTACT SECTION
-======================================== */
-
 .contact {
-  padding-block: 35px 100px;
+  padding-top: 48px;
+  padding-bottom: 56px;
 }
 
-.contact-content {
+.contact-layout {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 70px;
-  align-items: end;
-  padding-block: 65px 55px;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
 }
 
-.contact-heading h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(40px, 5.4vw, 74px);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
+.contact-title {
+  font-size: clamp(1.5rem, 3.8vw, 2.375rem);
   font-weight: 600;
-  margin-top: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 18ch;
 }
 
-.contact-heading h2 span {
-  color: var(--accent);
+.contact-description {
+  margin-top: 14px;
+  color: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.contact-description > p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 390px;
+.contact-primary-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.contact-email-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 25px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--accent);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.contact-links-card {
+  display: grid;
+  gap: 10px;
 }
 
-.contact-email-link:hover {
-  color: var(--accent);
-}
-
-.contact-bottom {
+.contact-link-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
-  border-top: 1px solid var(--border);
-  padding-top: 25px;
+  gap: 14px;
+  min-height: 60px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface-1);
+  border: 1px solid var(--hairline-soft);
+  transition: background-color 150ms ease-out, border-color 150ms ease-out,
+    transform 75ms ease-out;
 }
 
-.contact-caption {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 12px;
+.contact-link-row:hover {
+  background: var(--surface-2);
+  border-color: var(--hairline-strong);
 }
 
-.copy-email-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
+.contact-link-row:active {
+  transform: scale(0.97);
+}
+
+.contact-link-row > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-link-label {
+  font-size: 0.75rem;
   font-weight: 500;
-  cursor: pointer;
-  transition: color 0.2s ease;
+  color: var(--mute);
 }
 
-.copy-email-button:hover {
-  color: var(--accent);
+.contact-link-value {
+  font-size: 0.90625rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
-.copy-email-button svg {
-  color: var(--accent);
-}
-
-.contact-primary-button {
+.contact-link-action {
   display: inline-flex;
   align-items: center;
-  gap: 20px;
-  padding: 15px 22px;
-  background: var(--text);
-  color: var(--bg);
-  text-decoration: none;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 0.8125rem;
   font-weight: 600;
-  transition: opacity 0.2s ease;
+  color: var(--accent-text);
+  flex-shrink: 0;
 }
 
-.contact-primary-button:hover {
-  opacity: 0.85;
-}
-
-@media (max-width: 768px) {
+@media (min-width: 640px) {
   .contact {
-    padding-bottom: 75px;
-  }
-
-  .contact-content {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    padding-block: 45px;
-  }
-
-  .contact-heading h2 {
-    font-size: clamp(38px, 9vw, 56px);
-  }
-
-  .contact-bottom {
-    align-items: flex-start;
-    flex-direction: column;
+    padding-top: 64px;
+    padding-bottom: 72px;
   }
 }
 
-@media (max-width: 480px) {
-  .contact-heading h2 {
-    font-size: 38px;
+@media (min-width: 900px) {
+  .contact {
+    padding-top: 72px;
+    padding-bottom: 84px;
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 48px;
+    align-items: center;
   }
 }

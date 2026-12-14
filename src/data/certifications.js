@@ -1,7 +1,5 @@
 export const certifications = [
-  // =====================================
-  // SIX FEATURED CERTIFICATIONS
-  // =====================================
+  // Featured credentials highlighted above the full list.
 
   {
     id: "supervised-machine-learning",
@@ -70,9 +68,7 @@ export const certifications = [
     file: "/certificates/coursera/crash-course-python.pdf",
   },
 
-  // =====================================
-  // OTHER COURSERA CERTIFICATES
-  // =====================================
+  // Additional Coursera certificates.
 
   {
     id: "foundations-data",
@@ -307,13 +303,11 @@ export const certifications = [
     file: "/certificates/coursera/git-github.pdf",
   },
 
-  // =====================================
-  // AMIKOM DOCUMENTS
-  // =====================================
+  // University and competition records.
 
   {
     id: "amcc-web-competition",
-    title: "1st Place — Web Programming Frontend",
+    title: "1st Place: Web Programming Frontend",
     issuer: "AMIKOM Computer Club (AMCC)",
     platform: null,
     year: 2021,

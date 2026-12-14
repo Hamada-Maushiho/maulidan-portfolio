@@ -1,108 +1,68 @@
-import {
-  GraduationCap,
-  Award,
-  Trophy,
-  CalendarDays,
-  MapPin,
-} from "lucide-react";
-
 import "./Education.css";
+
+const EDUCATION_HIGHLIGHTS = [
+  {
+    label: "Academic recognition",
+    title: "AMIKOM Yogyakarta Scholarship",
+    detail: "Scholarship recipient · 2021 and 2022",
+  },
+  {
+    label: "Competition achievement",
+    title: "1st Place: Web Programming Frontend",
+    detail: "AMIKOM Computer Club (AMCC) · 2021",
+  },
+  {
+    label: "Final project",
+    title:
+      "Implementation of Object Detection for Smoking Activity in Public Spaces Using the YOLO Algorithm",
+    detail: "Undergraduate thesis",
+  },
+];
 
 function Education() {
   return (
-    <section id="education" className="education section-container">
-      <div className="section-heading">
-        <span className="section-number">05 / EDUCATION</span>
-        <span className="section-label">ACADEMIC BACKGROUND</span>
+    <section
+      id="education"
+      className="education section-container"
+      aria-labelledby="education-heading"
+    >
+      <div className="section-header">
+        <span className="section-index">05 / EDUCATION</span>
+        <span className="section-kicker">Academic Background</span>
       </div>
 
-      <div className="education-intro">
-        <div>
-          <p className="eyebrow">EDUCATION &amp; ACHIEVEMENTS</p>
-
-          <h2>
-            Building knowledge,
-            <br />
-            <span>shaping perspectives.</span>
-          </h2>
+      <article className="education-sheet">
+        <div className="education-sheet-top">
+          <span>Undergraduate education</span>
+          <span>2020 - 2026</span>
         </div>
 
-        <p>
-          My academic journey has provided a foundation in informatics,
-          analytical thinking, and technology-driven problem-solving.
-        </p>
-      </div>
-
-      <article className="education-card">
-        <div className="education-card-top">
-          <span className="education-type">UNDERGRADUATE EDUCATION</span>
-          <span className="education-period">2020 — 2026</span>
-        </div>
-
-        <div className="education-main">
-          <div className="education-icon" aria-hidden="true">
-            <GraduationCap size={29} strokeWidth={1.5} />
+        <div className="education-hero-row">
+          <div className="education-identity">
+            <h2 id="education-heading">Universitas AMIKOM Yogyakarta</h2>
+            <p className="education-degree">Bachelor of Informatics</p>
+            <p className="education-location">Yogyakarta, Indonesia</p>
           </div>
 
-          <div className="education-details">
-            <h3>Universitas AMIKOM Yogyakarta</h3>
-            <p>Bachelor of Informatics</p>
-
-            <div className="education-location">
-              <MapPin size={13} aria-hidden="true" />
-              <span>Yogyakarta, Indonesia</span>
-            </div>
+          <div className="education-gpa-block">
+            <span className="education-gpa-label">Overall GPA</span>
+            <p className="education-gpa-score">
+              3.89 <span>/ 4.00</span>
+            </p>
           </div>
         </div>
 
-        <div className="education-gpa">
-          <span>OVERALL GPA</span>
-
-          <strong>
-            3.89 <small>/ 4.00</small>
-          </strong>
-        </div>
-
-        <div className="education-highlights">
-          <div className="education-highlight">
-            <div className="education-highlight-icon" aria-hidden="true">
-              <Award size={19} strokeWidth={1.6} />
-            </div>
-
-            <div className="education-highlight-content">
-              <span>ACADEMIC RECOGNITION</span>
-              <h4>AMIKOM Yogyakarta Scholarship</h4>
-              <p>Scholarship recipient · 2021 and 2022</p>
-            </div>
-          </div>
-
-          <div className="education-highlight">
-            <div className="education-highlight-icon" aria-hidden="true">
-              <Trophy size={19} strokeWidth={1.6} />
-            </div>
-
-            <div className="education-highlight-content">
-              <span>COMPETITION ACHIEVEMENT</span>
-              <h4>1st Place — Web Programming Frontend</h4>
-              <p>AMIKOM Computer Club (AMCC) · 2021</p>
-            </div>
-          </div>
-
-          <div className="education-highlight">
-            <div className="education-highlight-icon" aria-hidden="true">
-              <CalendarDays size={19} strokeWidth={1.6} />
-            </div>
-
-            <div className="education-highlight-content">
-              <span>FINAL PROJECT</span>
-              <h4>
-                Implementation of Object Detection for Smoking Activity in
-                Public Spaces Using the YOLO Algorithm
-              </h4>
-              <p>Undergraduate thesis</p>
-            </div>
-          </div>
-        </div>
+        <ul className="education-highlights">
+          {EDUCATION_HIGHLIGHTS.map((item) => (
+            <li className="education-highlight-row" key={item.title}>
+              <span className="highlight-label">{item.label}</span>
+              <div className="highlight-body">
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </article>
     </section>
   );
